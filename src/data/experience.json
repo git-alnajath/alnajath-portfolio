@@ -1,0 +1,17 @@
+[
+  {
+    "id": "tetradtech-2025",
+    "role": "Software Engineer Trainee",
+    "company": "TetraDtech Solutions",
+    "location": "Chennai, India",
+    "start": "2025-11-03",
+    "end": null,
+    "bullets": [
+      "Led end-to-end frontend development of a production e-commerce application using React.js and Next.js with TypeScript.",
+      "Delivered 7+ core modules — Product Listing, Product Detail, Shopping Cart, Wishlist, Order Management, Return & Exchange, and Profile Dashboard.",
+      "Built responsive, mobile-first UIs with Tailwind CSS; integrated REST APIs via Axios with SSR and SSG for all data flows.",
+      "Managed complex cross-module state using Redux and React Context covering cart, checkout, and order history.",
+      "Collaborated in an Agile/Scrum team; assisted with PHP application coding, testing, and debugging."
+    ]
+  }
+]
