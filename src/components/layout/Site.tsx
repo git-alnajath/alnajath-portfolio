@@ -1,19 +1,21 @@
-import { useEffect, useState } from "react";
-import { NAV } from "./data/content";
-import Cursor from "./components/layout/Cursor";
-import Navbar from "./components/layout/Navbar";
-import Footer from "./components/layout/Footer";
-import CommandPalette from "./components/ui/CommandPalette";
-import Hero from "./components/sections/Hero";
-import About from "./components/sections/About";
-import Experience from "./components/sections/Experience";
-import Projects from "./components/sections/Projects";
-import Skills from "./components/sections/Skills";
-import Contact from "./components/sections/Contact";
-import Studio from "./components/studio/Studio";
-import { useExperiences } from "./hooks/useExperiences";
+"use client";
 
-export default function App() {
+import { useEffect, useState } from "react";
+import { NAV } from "@/data/content";
+import Cursor from "@/components/layout/Cursor";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import CommandPalette from "@/components/ui/CommandPalette";
+import Hero from "@/components/hero/Hero";
+import About from "@/components/sections/About";
+import Experience from "@/components/sections/Experience";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Contact from "@/components/sections/Contact";
+import Studio from "@/components/studio/Studio";
+import { useExperiences } from "@/hooks/useExperiences";
+
+export default function Site() {
   const { experiences, apply } = useExperiences();
   const [activeNav, setActiveNav] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
@@ -68,7 +70,8 @@ export default function App() {
   return (
     <div className="relative min-h-screen overflow-x-clip bg-ink text-ivory">
       <Cursor />
-      <div className="grain-overlay" aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
+      <div className="vignette" aria-hidden="true" />
       <div
         className="scroll-progress"
         style={{ transform: `scaleX(${progress})` }}
@@ -84,15 +87,15 @@ export default function App() {
 
       <main>
         <Hero />
-        <div className="divider" />
+        <div className="section-rule" />
         <About experiences={experiences} />
-        <div className="divider" />
+        <div className="section-rule" />
         <Experience experiences={experiences} />
-        <div className="divider" />
+        <div className="section-rule" />
         <Projects />
-        <div className="divider" />
+        <div className="section-rule" />
         <Skills />
-        <div className="divider" />
+        <div className="section-rule" />
         <Contact />
       </main>
 

@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { NAV, CONTACT_LINKS } from "../../data/content";
-import { useScrollTo } from "../../hooks/useScrollTo";
+import { NAV, CONTACT_LINKS } from "@/data/content";
+import { useScrollTo } from "@/hooks/useScrollTo";
 import {
   ArrowUp,
   ArrowUpRight,

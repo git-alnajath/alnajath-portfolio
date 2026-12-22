@@ -1,9 +1,9 @@
-import type { ProjectKind } from "../../data/content";
+import type { ProjectKind } from "@/data/content";
 import { Bird } from "./Icons";
 
 const WAVE_BARS = [
-  28, 46, 72, 40, 88, 56, 34, 66, 92, 50, 24, 60, 84, 38, 70, 52,
-  30, 90, 62, 44, 76, 34, 58, 48, 86, 42, 64, 32, 78, 46, 68, 36,
+  28, 46, 72, 40, 88, 56, 34, 66, 92, 50, 24, 60, 84, 38, 70, 52, 30, 90, 62,
+  44, 76, 34, 58, 48, 86, 42, 64, 32, 78, 46, 68, 36,
 ];
 
 const FORECAST = [
@@ -15,7 +15,7 @@ const FORECAST = [
 
 function WeatherIcon() {
   return (
-    <svg viewBox="0 0 100 100" className="pv-weather-icon" aria-hidden="true">
+    <svg viewBox="0 0 100 100" className="h-16 w-16" aria-hidden="true">
       <circle cx="64" cy="34" r="15" fill="#ffcf85" opacity="0.95" />
       <circle cx="64" cy="34" r="22" fill="#ffcf85" opacity="0.18" />
       <path
@@ -30,55 +30,72 @@ function WeatherIcon() {
   );
 }
 
+const shell =
+  "absolute inset-0 flex items-center justify-center overflow-hidden p-5";
+
 export default function ProjectVisual({ kind }: { kind: ProjectKind }) {
   if (kind === "ecommerce") {
     return (
-      <div className="pv pv-shop" aria-hidden="true">
-        <div className="pv-browser">
-          <div className="pv-browser-bar">
-            <span className="pv-dots">
-              <i />
-              <i />
-              <i />
+      <div
+        className={`${shell} bg-[radial-gradient(120%_120%_at_20%_0%,#1b1b21,#08080a_70%)]`}
+        aria-hidden="true"
+      >
+        <div className="w-full max-w-[420px] overflow-hidden rounded-xl border border-white/10 bg-[#0d0d11] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)]">
+          <div className="flex items-center gap-2 border-b border-white/[0.07] px-3 py-2">
+            <span className="flex gap-1">
+              <i className="h-1.5 w-1.5 rounded-full bg-white/25" />
+              <i className="h-1.5 w-1.5 rounded-full bg-white/25" />
+              <i className="h-1.5 w-1.5 rounded-full bg-acid/70" />
             </span>
-            <span className="pv-url">forma.store / new-arrivals</span>
+            <span className="ml-2 truncate font-mono text-[8px] uppercase tracking-[0.14em] text-white/35">
+              forma.store / new-arrivals
+            </span>
           </div>
-          <div className="pv-shop-body">
-            <div className="pv-shop-nav">
-              <span className="pv-shop-logo">FORMA</span>
-              <span className="pv-shop-links">
-                <i />
-                <i />
-                <i />
+
+          <div className="p-3">
+            <div className="flex items-center justify-between">
+              <span className="font-display text-[10px] font-bold tracking-[0.18em] text-ivory">
+                FORMA
               </span>
-              <span className="pv-shop-cart">CART · 3</span>
+              <span className="font-mono text-[7px] uppercase tracking-[0.14em] text-white/40">
+                cart · 3
+              </span>
             </div>
-            <div className="pv-shop-hero">
-              <div className="pv-shop-copy">
-                <span className="pv-kicker">SS / 26 COLLECTION</span>
-                <strong>
-                  Quiet
+
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div>
+                <span className="font-mono text-[6.5px] uppercase tracking-[0.2em] text-acid/80">
+                  SS / 26
+                </span>
+                <p className="mt-1 font-serif text-[19px] leading-[0.95] text-ivory">
+                  Quiet luxury,
                   <br />
-                  luxury,
-                  <br />
-                  <em>redefined.</em>
-                </strong>
-                <span className="pv-shop-btn">Explore →</span>
+                  <em className="text-gold">redefined.</em>
+                </p>
+                <span className="mt-2 inline-block rounded-full bg-ivory px-2 py-1 font-mono text-[6.5px] uppercase tracking-[0.14em] text-ink">
+                  Explore →
+                </span>
               </div>
-              <div className="pv-shop-art" />
+              <div className="h-[86px] rounded-lg bg-[linear-gradient(140deg,#e7d9c3,#b3925f_55%,#6d5638)]" />
             </div>
-            <div className="pv-shop-grid">
+
+            <div className="mt-3 grid grid-cols-3 gap-2">
               {[
-                { bg: "linear-gradient(140deg,#d7b592,#a56a4c)", price: "$84" },
-                { bg: "linear-gradient(140deg,#3c4a57,#1f2830)", price: "$112" },
-                { bg: "linear-gradient(140deg,#e4d5bd,#b69c7a)", price: "$68" },
-              ].map((p, i) => (
-                <div key={i} className="pv-prod">
-                  <div className="pv-prod-swatch" style={{ background: p.bg }} />
-                  <div className="pv-prod-line" />
-                  <div className="pv-prod-row">
-                    <span />
-                    <b>{p.price}</b>
+                "linear-gradient(140deg,#d7b592,#a56a4c)",
+                "linear-gradient(140deg,#3c4a57,#1f2830)",
+                "linear-gradient(140deg,#e4d5bd,#b69c7a)",
+              ].map((bg, i) => (
+                <div key={i}>
+                  <div
+                    className="h-11 rounded-md"
+                    style={{ background: bg }}
+                  />
+                  <div className="mt-1.5 h-1 w-3/4 rounded-full bg-white/15" />
+                  <div className="mt-1 flex items-center justify-between">
+                    <span className="h-1 w-5 rounded-full bg-white/10" />
+                    <span className="font-mono text-[7px] text-white/50">
+                      ${[84, 112, 68][i]}
+                    </span>
                   </div>
                 </div>
               ))}
@@ -91,27 +108,45 @@ export default function ProjectVisual({ kind }: { kind: ProjectKind }) {
 
   if (kind === "weather") {
     return (
-      <div className="pv pv-weather" aria-hidden="true">
-        <div className="pv-sun-glow" />
-        <div className="pv-weather-card">
-          <div className="pv-weather-top">
+      <div
+        className={`${shell} bg-[radial-gradient(110%_110%_at_80%_0%,#2a2b3d,#0a0a10_65%)]`}
+        aria-hidden="true"
+      >
+        <div className="absolute right-4 top-2 h-28 w-28 rounded-full bg-[#ffcf85]/15 blur-2xl" />
+        <div className="relative w-full max-w-[320px] rounded-2xl border border-white/10 bg-white/[0.045] p-4 backdrop-blur">
+          <div className="flex items-start justify-between">
             <div>
-              <div className="pv-weather-city">CHENNAI, IN</div>
-              <div className="pv-temp">
-                28<sup>°</sup>
+              <div className="font-mono text-[7.5px] uppercase tracking-[0.2em] text-white/45">
+                Chennai, IN
               </div>
-              <div className="pv-cond">Partly cloudy · H 32° L 24°</div>
+              <div className="mt-1 font-display text-[40px] font-bold leading-none tracking-tight text-ivory">
+                28<span className="align-top text-[16px] text-acid">°</span>
+              </div>
+              <div className="mt-1 font-mono text-[7.5px] uppercase tracking-[0.12em] text-white/45">
+                Partly cloudy · H 32° L 24°
+              </div>
             </div>
             <WeatherIcon />
           </div>
-          <div className="pv-forecast">
+
+          <div className="mt-4 grid grid-cols-4 gap-2">
             {FORECAST.map((f) => (
-              <div key={f.day} className="pv-fc">
-                <span>{f.day}</span>
-                <span className="pv-fc-bar">
-                  <i style={{ width: `${f.bar}%` }} />
-                </span>
-                <b>{f.temp}°</b>
+              <div
+                key={f.day}
+                className="rounded-lg border border-white/[0.07] bg-black/25 p-2"
+              >
+                <div className="font-mono text-[7px] uppercase tracking-[0.12em] text-white/45">
+                  {f.day}
+                </div>
+                <div className="mt-1.5 h-8 w-full rounded-sm bg-white/[0.06]">
+                  <div
+                    className="w-full rounded-sm bg-gradient-to-t from-acid/30 to-acid"
+                    style={{ height: `${f.bar}%`, marginTop: `${100 - f.bar}%` }}
+                  />
+                </div>
+                <div className="mt-1.5 font-mono text-[8px] text-ivory">
+                  {f.temp}°
+                </div>
               </div>
             ))}
           </div>
@@ -122,19 +157,39 @@ export default function ProjectVisual({ kind }: { kind: ProjectKind }) {
 
   if (kind === "dessert") {
     return (
-      <div className="pv pv-dessert" aria-hidden="true">
-        <div className="pv-dessert-title">Desserts</div>
-        <div className="pv-dessert-sub">small batch · made fresh</div>
-        <div className="pv-cards">
-          <div className="pv-pcard pv-pcard-a">
-            <div className="pv-cake" />
-            <span className="pv-pname">Berry Cloud</span>
-            <span className="pv-pprice">$12 · Add to cart</span>
-          </div>
-          <div className="pv-pcard pv-pcard-b">
-            <div className="pv-cake" />
-            <span className="pv-pname">Cocoa Velvet</span>
-            <span className="pv-pprice">$14 · Add to cart</span>
+      <div
+        className={`${shell} bg-[radial-gradient(110%_110%_at_20%_0%,#2a1a1e,#0a0708_70%)]`}
+        aria-hidden="true"
+      >
+        <div className="w-full max-w-[320px]">
+          <p className="font-serif text-[22px] italic leading-none text-ivory">
+            Desserts
+          </p>
+          <p className="mt-1 font-mono text-[6.5px] uppercase tracking-[0.2em] text-white/40">
+            small batch · made fresh
+          </p>
+
+          <div className="mt-3 grid grid-cols-2 gap-2.5">
+            {[
+              { name: "Berry Cloud", price: "$12", bg: "linear-gradient(150deg,#f6c9d2,#c0637d)" },
+              { name: "Cocoa Velvet", price: "$14", bg: "linear-gradient(150deg,#c79a72,#5d3a28)" },
+            ].map((c) => (
+              <div
+                key={c.name}
+                className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5"
+              >
+                <div
+                  className="h-12 rounded-lg"
+                  style={{ background: c.bg }}
+                />
+                <div className="mt-2 text-[9px] font-semibold text-ivory">
+                  {c.name}
+                </div>
+                <div className="font-mono text-[7px] uppercase tracking-[0.1em] text-white/40">
+                  {c.price} · add
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -142,38 +197,43 @@ export default function ProjectVisual({ kind }: { kind: ProjectKind }) {
   }
 
   return (
-    <div className="pv pv-bird" aria-hidden="true">
-      <div className="pv-spec-grid" />
-      <div className="pv-bird-top">
-        <span className="pv-kicker-green">AUDIO → SPECIES</span>
-        <Bird className="pv-bird-icon" />
-      </div>
-      <div className="pv-wave">
-        {WAVE_BARS.map((h, i) => (
-          <span
-            key={i}
-            style={{
-              height: `${h}%`,
-              animationDelay: `${(i % 9) * 0.14}s`,
-            }}
-          />
-        ))}
-      </div>
-      <div className="pv-bird-panel">
-        <div className="pv-step">
-          <i />
-          <span>Feature extraction</span>
-          <b>01</b>
+    <div
+      className={`${shell} bg-[radial-gradient(110%_110%_at_50%_0%,#10221a,#070a08_70%)]`}
+      aria-hidden="true"
+    >
+      <div className="w-full max-w-[320px]">
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-[7px] uppercase tracking-[0.2em] text-mint/80">
+            Audio → Species
+          </span>
+          <Bird className="h-4 w-4 text-mint/80" />
         </div>
-        <div className="pv-step">
-          <i />
-          <span>Model inference</span>
-          <b>02</b>
+
+        <div className="mt-3 flex h-16 items-end gap-[3px] rounded-lg border border-white/[0.07] bg-black/30 p-2">
+          {WAVE_BARS.map((h, i) => (
+            <span
+              key={i}
+              className="flex-1 rounded-sm bg-gradient-to-t from-mint/25 to-mint/80"
+              style={{ height: `${h}%`, opacity: 0.45 + (h / 100) * 0.55 }}
+            />
+          ))}
         </div>
-        <div className="pv-step">
-          <i />
-          <span>Species prediction</span>
-          <b>03</b>
+
+        <div className="mt-3 flex flex-col gap-1.5">
+          {["Feature extraction", "Model inference", "Species prediction"].map(
+            (step, i) => (
+              <div
+                key={step}
+                className="flex items-center gap-2 rounded-md border border-white/[0.06] bg-white/[0.03] px-2 py-1.5"
+              >
+                <span className="h-1 w-1 rounded-full bg-mint" />
+                <span className="text-[8.5px] text-white/70">{step}</span>
+                <span className="ml-auto font-mono text-[7px] text-white/30">
+                  0{i + 1}
+                </span>
+              </div>
+            )
+          )}
         </div>
       </div>
     </div>

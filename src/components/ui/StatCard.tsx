@@ -1,42 +1,39 @@
-import { useReveal } from "../../hooks/useReveal";
-import { useCounter } from "../../hooks/useCounter";
-import { trackSpotlight } from "../../lib/spotlight";
+"use client";
 
-interface StatCardProps {
-  stat: {
-    num: number | string;
-    suffix?: string;
-    label: string;
-    count?: boolean;
-    decimal?: boolean;
-  };
+import { useCounter } from "@/hooks/useCounter";
+import { useReveal } from "@/hooks/useReveal";
+
+export interface Stat {
+  num: number | string;
+  suffix?: string;
+  label: string;
+  count?: boolean;
+  decimal?: boolean;
 }
 
-export default function StatCard({ stat }: StatCardProps) {
+export default function StatCard({ stat }: { stat: Stat }) {
   const [ref, visible] = useReveal(0.4);
-  const val = useCounter(
+  const value = useCounter(
     typeof stat.num === "number" ? stat.num : 0,
     stat.decimal,
     stat.count && visible
   );
 
   return (
-    <div
-      ref={ref}
-      onMouseMove={trackSpotlight}
-      className="stat-card spotlight h-full"
-    >
-      <div className="stat-num">
+    <div ref={ref} className="group relative p-5">
+      <div className="font-display text-[clamp(28px,3.4vw,44px)] font-bold leading-none tracking-tight text-ivory transition-colors group-hover:text-acid">
         {stat.count ? (
           <>
-            {val}
-            <span className="stat-suffix">{stat.suffix}</span>
+            {value}
+            <span className="text-acid">{stat.suffix}</span>
           </>
         ) : (
           stat.num
         )}
       </div>
-      <div className="stat-label">{stat.label}</div>
+      <div className="mt-2 font-mono text-[9px] uppercase leading-relaxed tracking-[0.16em] text-dim">
+        {stat.label}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Reveal from "./Reveal";
 
 interface SectionProps {
   id: string;
@@ -7,22 +6,31 @@ interface SectionProps {
   kicker: string;
   title: ReactNode;
   children: ReactNode;
+  className?: string;
 }
 
-export default function Section({ id, num, kicker, title, children }: SectionProps) {
+export default function Section({
+  id,
+  num,
+  kicker,
+  title,
+  children,
+  className = "",
+}: SectionProps) {
   return (
-    <section id={id} className="section-pad relative">
+    <section id={id} className={`section-shell ${className}`}>
       <div className="container-x">
-        <Reveal className="mb-12 md:mb-18" threshold={0.2}>
-          <div className="mb-6 flex items-center gap-4">
-            <span className="eyebrow">
-              {num} — {kicker}
-            </span>
-            <span className="h-px flex-1 bg-line" />
-            <span className="font-mono text-[10px] tracking-[0.2em] text-dim">/ 05</span>
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+          <div>
+            <div className="eyebrow">
+              {num} / {kicker}
+            </div>
+            <h2 className="section-title mt-6 max-w-4xl">{title}</h2>
           </div>
-          <h2 className="section-title max-w-3xl text-ivory">{title}</h2>
-        </Reveal>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
+            {num} — {kicker}
+          </span>
+        </div>
         {children}
       </div>
     </section>

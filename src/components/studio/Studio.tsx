@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import {
   clearStoredToken,
@@ -7,15 +9,15 @@ import {
   storeToken,
   STUDIO_REPO,
   verifyToken,
-} from "../../lib/github";
+} from "@/lib/github";
 import {
   dayBefore,
   isValidDateString,
   sortExperiences,
   todayString,
   type Experience,
-} from "../../lib/experience";
-import { ArrowUpRight, GitHub, Key, Plus, Trash, X } from "../ui/Icons";
+} from "@/lib/experience";
+import { ArrowUpRight, GitHub, Key, Plus, Trash, X } from "@/components/ui/Icons";
 
 interface StudioProps {
   experiences: Experience[];

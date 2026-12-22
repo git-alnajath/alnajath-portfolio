@@ -1,8 +1,8 @@
-import Section from "../ui/Section";
-import Reveal from "../ui/Reveal";
-import ProjCard from "../ui/ProjCard";
-import { ArrowUpRight } from "../ui/Icons";
-import { PROJECTS, GITHUB_URL } from "../../data/content";
+import Section from "@/components/ui/Section";
+import Reveal from "@/components/ui/Reveal";
+import ProjCard from "@/components/ui/ProjCard";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { PROJECTS, GITHUB_URL } from "@/data/content";
 
 export default function Projects() {
   const [featured, ...rest] = PROJECTS;
@@ -40,7 +40,7 @@ export default function Projects() {
           className="btn btn-ghost"
         >
           More on GitHub
-          <ArrowUpRight className="btn-arrow" size={14} />
+          <ArrowUpRight size={14} />
         </a>
       </Reveal>
     </Section>

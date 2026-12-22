@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 
 export default function Cursor() {
@@ -78,7 +80,12 @@ export default function Cursor() {
   }, []);
 
   return (
-    <div ref={wrapRef} className="cursor-wrap" style={{ display: "none" }} aria-hidden="true">
+    <div
+      ref={wrapRef}
+      className="cursor-wrap"
+      style={{ display: "none" }}
+      aria-hidden="true"
+    >
       <div ref={ringRef} className="cursor-ring">
         <span className="cursor-label">View</span>
       </div>

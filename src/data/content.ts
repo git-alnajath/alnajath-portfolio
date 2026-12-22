@@ -79,39 +79,24 @@ export const PROJECTS: Project[] = [
 
 export const SKILL_GROUPS = [
   {
-    title: "Frontend",
-    skills: [
-      ["React.js", 90],
-      ["Next.js", 85],
-      ["TypeScript", 80],
-      ["Tailwind CSS", 88],
-    ],
+    title: "Framework",
+    copy: "The core stack I build production interfaces with.",
+    skills: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
     title: "State & Data",
-    skills: [
-      ["Redux", 82],
-      ["React Context", 85],
-      ["Axios / REST", 88],
-      ["PostgreSQL", 60],
-    ],
+    copy: "Managing client state and wiring real APIs.",
+    skills: ["Redux", "React Context", "Axios / REST", "SSR / SSG"],
   },
   {
     title: "Languages",
-    skills: [
-      ["JavaScript ES6+", 90],
-      ["HTML5 / CSS3", 92],
-      ["Python", 65],
-    ],
+    copy: "The fundamentals underneath every component.",
+    skills: ["JavaScript ES6+", "HTML5", "CSS3"],
   },
   {
-    title: "Workflow & Tools",
-    skills: [
-      ["Git / GitHub", 85],
-      ["Agile / Scrum", 78],
-      ["SSR / SSG", 83],
-      ["Claude AI", 80],
-    ],
+    title: "Workflow",
+    copy: "How I ship and collaborate day to day.",
+    skills: ["Git / GitHub", "Agile / Scrum", "Responsive UI"],
   },
 ];
 

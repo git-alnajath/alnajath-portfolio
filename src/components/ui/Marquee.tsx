@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Sparkle } from "./Icons";
 
 interface MarqueeProps {
   items: string[];
@@ -7,15 +6,17 @@ interface MarqueeProps {
   className?: string;
 }
 
-export default function Marquee({ items, speed = 56, className = "" }: MarqueeProps) {
-  // Repeat the list so each track is wider than large viewports, keeping the loop seamless.
+export default function Marquee({
+  items,
+  speed = 48,
+  className = "",
+}: MarqueeProps) {
   const repeated = [...items, ...items, ...items, ...items];
   const track = (hidden: boolean) => (
     <div className="marquee-track" aria-hidden={hidden || undefined}>
       {repeated.map((item, i) => (
         <span key={i} className="marquee-item">
-          <span>{item}</span>
-          <Sparkle size={11} />
+          {item}
         </span>
       ))}
     </div>
@@ -24,8 +25,7 @@ export default function Marquee({ items, speed = 56, className = "" }: MarqueePr
   return (
     <div
       className={`marquee ${className}`}
-      style={{ "--marquee-duration": `${speed}s` } as CSSProperties}
-      aria-label={items.join(", ")}
+      style={{ "--marquee-speed": `${speed}s` } as CSSProperties}
     >
       {track(false)}
       {track(true)}

@@ -1,5 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { useReveal } from "../../hooks/useReveal";
+import { useReveal } from "@/hooks/useReveal";
 
 interface RevealProps {
   children: ReactNode;
@@ -15,6 +17,7 @@ export default function Reveal({
   threshold = 0.15,
 }: RevealProps) {
   const [ref, visible] = useReveal(threshold);
+
   return (
     <div
       ref={ref}

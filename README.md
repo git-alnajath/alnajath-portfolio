@@ -1,35 +1,36 @@
 # Al Najath J — Portfolio
 
-Personal portfolio built with React 19, TypeScript, Vite, and Tailwind CSS v4.
+Personal portfolio built with **Next.js (App Router, static export), React 19, TypeScript, and Tailwind CSS v4**.
 Deployed to GitHub Pages at `/alnajath-portfolio/`.
 
 ## Commands
 
 ```bash
-npm run dev      # local dev server
-npm run build    # production build into dist/
-npm run preview  # preview the production build
-npm run deploy   # publish dist/ to GitHub Pages (gh-pages)
+npm run dev      # local dev server (http://localhost:3000/alnajath-portfolio/)
+npm run build    # production build + static export into out/
+npm run deploy   # publish out/ to GitHub Pages (gh-pages branch)
 ```
 
 ## Folder structure
 
 ```
 src/
+├── app/
+│   ├── layout.tsx     # root layout: fonts (Syne, Manrope, Instrument Serif, JetBrains Mono), metadata
+│   ├── page.tsx       # renders the site
+│   ├── globals.css    # Tailwind v4 import, design tokens, shared component styles
+│   └── icon.svg       # favicon
 ├── components/
-│   ├── layout/        # page shell: Navbar, Footer, Cursor
-│   ├── sections/      # page sections: Hero, About, Experience, Projects, Skills, Contact
+│   ├── hero/          # Hero + WebGL scene (raw WebGL shader, no 3D library)
+│   ├── layout/        # Site composition, Navbar, Footer, Cursor
+│   ├── sections/      # About, Experience, Projects, Skills, Contact
 │   ├── studio/        # hidden owner-only Experience Studio
 │   └── ui/            # reusable pieces: Section, Reveal, Icons, cards, palette, visuals
 ├── data/
 │   ├── content.ts     # portfolio content: nav, roles, stats, projects, skills, links
 │   └── experience.json # work history (editable from the Studio, no rebuild needed)
 ├── hooks/             # useClock, useCounter, useReveal, useScrollTo, useExperiences
-├── lib/               # experience helpers, GitHub publishing, spotlight effect
-├── styles/
-│   └── index.css      # Tailwind import, design tokens, component styles
-├── App.tsx            # page composition
-└── main.tsx           # React entry point
+└── lib/               # experience helpers, GitHub publishing, spotlight effect
 legacy/                # old prototype files, not part of the build
 ```
 
@@ -58,6 +59,7 @@ The Studio is not linked anywhere in the UI.
 
 ## Notes
 
-- Base path is configured in `vite.config.ts` (`/alnajath-portfolio/`).
+- `next.config.ts` sets `output: "export"` and `basePath: "/alnajath-portfolio"`.
+- `public/.nojekyll` is copied into `out/` so GitHub Pages serves the `_next` folder.
 - Old prototype files moved to `legacy/` are excluded from type-checking and the
   production build.
