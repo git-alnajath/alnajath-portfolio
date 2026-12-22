@@ -27,28 +27,44 @@ export default function Cursor() {
     let raf = 0;
     let shown = false;
 
-    const render = () => {
-      rx += (tx - rx) * 0.16;
-      ry += (ty - ry) * 0.16;
-      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
+    // Ring eases toward the pointer, and the loop stops once it settles.
+    const tick = () => {
+      raf = 0;
+      const dx = tx - rx;
+      const dy = ty - ry;
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        rx = tx;
+        ry = ty;
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(var(--cursor-scale, 1))`;
+        return;
+      }
+      rx += dx * 0.22;
+      ry += dy * 0.22;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(var(--cursor-scale, 1))`;
-      raf = requestAnimationFrame(render);
+      raf = requestAnimationFrame(tick);
     };
 
     const onMove = (e: MouseEvent) => {
       tx = e.clientX;
       ty = e.clientY;
+      // Dot follows the pointer instantly (no animation frame delay).
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0) translate(-50%, -50%)`;
       if (!shown) {
         shown = true;
         rx = tx;
         ry = ty;
         wrap.style.opacity = "1";
+        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%) scale(var(--cursor-scale, 1))`;
       }
+      if (!raf) raf = requestAnimationFrame(tick);
     };
     const onDown = () => ring.style.setProperty("--cursor-scale", "0.82");
     const onUp = () => ring.style.setProperty("--cursor-scale", "1");
+    let hoverTarget: Element | null = null;
     const onOver = (e: MouseEvent) => {
       const target = e.target as Element | null;
+      if (target === hoverTarget) return;
+      hoverTarget = target;
       const interactive = target?.closest?.(
         "a, button, input, textarea, [role='button'], [data-cursor]"
       );
@@ -66,11 +82,10 @@ export default function Cursor() {
     window.addEventListener("mouseup", onUp);
     document.addEventListener("mouseover", onOver);
     document.documentElement.addEventListener("mouseleave", onLeave);
-    raf = requestAnimationFrame(render);
 
     return () => {
       document.body.classList.remove("has-custom-cursor");
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
       window.removeEventListener("mouseup", onUp);

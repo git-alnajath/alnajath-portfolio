@@ -51,7 +51,7 @@ float noise(vec3 x) {
 float fbm(vec3 p) {
   float v = 0.0;
   float a = 0.5;
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 3; i++) {
     v += a * noise(p);
     p = p * 2.03 + vec3(1.7);
     a *= 0.5;
@@ -92,15 +92,15 @@ void main() {
 
   float t = 0.0;
   float hit = 0.0;
-  for (int i = 0; i < 72; i++) {
+  for (int i = 0; i < 46; i++) {
     vec3 p = ro + rd * t;
     float d = map(p);
-    if (d < 0.0015) {
+    if (d < 0.0018) {
       hit = 1.0;
       break;
     }
     if (t > 5.5) break;
-    t += d * 0.9;
+    t += d * 0.95;
   }
 
   vec3 col = mix(vec3(0.012, 0.012, 0.016), vec3(0.035, 0.038, 0.045), smoothstep(-1.0, 1.0, uv.y));
@@ -162,8 +162,10 @@ export default function WebGLScene() {
 
     const gl = canvas.getContext("webgl", {
       alpha: false,
-      antialias: true,
-      powerPreference: "high-performance",
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: "default",
     });
     if (!gl) {
       setFailed(true);
@@ -211,6 +213,8 @@ export default function WebGLScene() {
     let width = 1;
     let height = 1;
     let raf = 0;
+    let lastDraw = 0;
+    let inView = true;
     let running = true;
     let start = performance.now();
     let mouseX = 0;
@@ -219,11 +223,14 @@ export default function WebGLScene() {
     let targetY = 0;
     let scroll = 0;
 
+    // Render at a lower internal resolution: the shader is soft and liquid, so
+    // upscaling is invisible while cutting GPU fill cost dramatically.
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1);
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width * dpr));
-      height = Math.max(1, Math.floor(rect.height * dpr));
+      const quality = rect.width > 800 ? 0.72 : 1;
+      width = Math.max(1, Math.floor(rect.width * dpr * quality));
+      height = Math.max(1, Math.floor(rect.height * dpr * quality));
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -240,19 +247,36 @@ export default function WebGLScene() {
       scroll = Math.min(1.2, window.scrollY / Math.max(1, window.innerHeight));
     };
 
-    const render = (now: number) => {
-      if (!running) return;
+    const draw = (now: number) => {
       resize();
-      mouseX += (targetX - mouseX) * 0.05;
-      mouseY += (targetY - mouseY) * 0.05;
+      mouseX += (targetX - mouseX) * 0.08;
+      mouseY += (targetY - mouseY) * 0.08;
 
       gl.uniform2f(uRes, width, height);
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.uniform2f(uMouse, mouseX, mouseY);
       gl.uniform1f(uScroll, scroll);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
 
-      raf = requestAnimationFrame(render);
+    // Capped at ~30fps and paused when off-screen or hidden.
+    const loop = (now: number) => {
+      raf = 0;
+      if (!running) return;
+      if (inView && !document.hidden && now - lastDraw >= 32) {
+        lastDraw = now;
+        draw(now);
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    const startLoop = () => {
+      if (!raf && running) raf = requestAnimationFrame(loop);
+    };
+    const stopLoop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -262,30 +286,37 @@ export default function WebGLScene() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     if (reduce) {
-      gl.uniform2f(uRes, width, height);
-      gl.uniform1f(uTime, 1.5);
-      gl.uniform2f(uMouse, 0, 0);
-      gl.uniform1f(uScroll, 0);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      draw(start);
     } else {
-      raf = requestAnimationFrame(render);
+      startLoop();
     }
 
     const onVisibility = () => {
       if (document.hidden) {
-        running = false;
-        cancelAnimationFrame(raf);
+        stopLoop();
       } else if (!reduce) {
-        running = true;
-        start = performance.now() - 1000;
-        raf = requestAnimationFrame(render);
+        startLoop();
       }
     };
     document.addEventListener("visibilitychange", onVisibility);
 
+    // Pause the shader while the hero is scrolled out of view.
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = entries[0]?.isIntersecting ?? true;
+          if (inView && !reduce) startLoop();
+        },
+        { threshold: 0 }
+      );
+      io.observe(canvas);
+    }
+
     return () => {
       running = false;
-      cancelAnimationFrame(raf);
+      stopLoop();
+      io?.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouse);
       window.removeEventListener("scroll", onScroll);

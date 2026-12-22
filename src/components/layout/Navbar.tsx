@@ -51,10 +51,10 @@ export default function Navbar({
       >
         <div className="container-x">
           <div
-            className={`flex items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-all duration-500 ${
+            className={`flex items-center justify-between gap-4 rounded-full border px-4 py-2.5 transition-colors duration-300 ${
               scrolled
-                ? "glass-strong border-line-strong"
-                : "glass border-line"
+                ? "border-line-strong bg-ink/90"
+                : "border-line bg-ink/70"
             }`}
           >
             <button

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NAV } from "@/data/content";
 import Cursor from "@/components/layout/Cursor";
 import Navbar from "@/components/layout/Navbar";
@@ -19,17 +19,20 @@ export default function Site() {
   const { experiences, apply } = useExperiences();
   const [activeNav, setActiveNav] = useState("hero");
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Scroll progress + active section
+  // Scroll progress + active section (DOM writes only — no React re-render per frame)
   useEffect(() => {
     let raf = 0;
+    const bar = progressRef.current;
     const update = () => {
       raf = 0;
       const s = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, s / max) : 0);
+      if (bar) {
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, s / max) : 0})`;
+      }
       setScrolled(s > 24);
 
       const probe = s + window.innerHeight * 0.34;
@@ -73,8 +76,9 @@ export default function Site() {
       <div className="grain" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
       <div
+        ref={progressRef}
         className="scroll-progress"
-        style={{ transform: `scaleX(${progress})` }}
+        style={{ transform: "scaleX(0)" }}
         aria-hidden="true"
       />
 
