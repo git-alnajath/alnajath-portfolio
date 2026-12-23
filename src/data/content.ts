@@ -104,7 +104,7 @@ export type ContactId = "mail" | "linkedin" | "github";
 
 export const CONTACT_LINKS: { id: ContactId; label: string; sub: string; href: string }[] = [
   { id: "mail", label: "alnajath1@gmail.com", sub: "Email", href: "mailto:alnajath1@gmail.com" },
-  { id: "linkedin", label: "linkedin.com/in/alnajath", sub: "LinkedIn", href: "https://www.linkedin.com/in/alnajath" },
+  { id: "linkedin", label: "linkedin.com/in/al-najath-", sub: "LinkedIn", href: "https://www.linkedin.com/in/al-najath-/" },
   { id: "github", label: "github.com/git-alnajath", sub: "GitHub", href: "https://github.com/git-alnajath" },
 ];
 
