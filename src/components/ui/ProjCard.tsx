@@ -17,7 +17,9 @@ export default function ProjCard({ p, featured = false }: ProjCardProps) {
         className="group relative grid overflow-hidden rounded-[28px] border border-line bg-white/[0.025] transition-colors duration-500 hover:border-acid/35 lg:grid-cols-2"
       >
         <div className="relative order-2 min-h-[280px] overflow-hidden border-t border-line lg:order-1 lg:min-h-[420px] lg:border-r lg:border-t-0">
-          <ProjectVisual kind={p.kind} />
+          <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]">
+            <ProjectVisual kind={p.kind} />
+          </div>
         </div>
 
         <div className="order-1 flex flex-col justify-between gap-8 p-7 md:p-10 lg:order-2">
@@ -63,7 +65,7 @@ export default function ProjCard({ p, featured = false }: ProjCardProps) {
       className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white/[0.02] transition-colors duration-500 hover:border-acid/35"
     >
       <div className="relative h-52 overflow-hidden border-b border-line">
-        <div className="absolute inset-0 scale-[0.84]">
+        <div className="absolute inset-0 scale-[0.84] transition-transform duration-700 ease-out group-hover:scale-[0.9]">
           <ProjectVisual kind={p.kind} />
         </div>
       </div>

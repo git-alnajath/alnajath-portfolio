@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useReveal } from "@/hooks/useReveal";
 
 interface SectionProps {
   id: string;
@@ -17,17 +20,28 @@ export default function Section({
   children,
   className = "",
 }: SectionProps) {
+  const [headRef, headVisible] = useReveal(0.2);
+
   return (
     <section id={id} className={`section-shell ${className}`}>
       <div className="container-x">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+        <div
+          ref={headRef}
+          className={`section-head mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16 ${
+            headVisible ? "is-visible" : ""
+          }`}
+        >
           <div>
             <div className="eyebrow">
               {num} / {kicker}
             </div>
-            <h2 className="section-title mt-6 max-w-4xl">{title}</h2>
+            <div className="section-title-mask">
+              <h2 className="section-title section-title-inner max-w-4xl">
+                {title}
+              </h2>
+            </div>
           </div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
+          <span className="section-num font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
             {num} — {kicker}
           </span>
         </div>

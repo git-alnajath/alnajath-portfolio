@@ -16,6 +16,7 @@ uniform vec2 u_res;
 uniform float u_time;
 uniform vec2 u_mouse;
 uniform float u_scroll;
+uniform float u_intro;
 
 mat2 rot(float a) {
   float c = cos(a);
@@ -83,7 +84,7 @@ vec3 calcNormal(vec3 p) {
 void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
 
-  vec3 ro = vec3(0.0, 0.0, 3.55 + u_scroll * 0.35);
+  vec3 ro = vec3(0.0, 0.0, mix(6.2, 3.55, u_intro) + u_scroll * 0.35);
   vec3 rd = normalize(vec3(uv, -1.45));
   vec2 rdxz = rot(u_mouse.x * 0.1) * rd.xz;
   rd.xz = rdxz;
@@ -209,6 +210,7 @@ export default function WebGLScene() {
     const uTime = gl.getUniformLocation(program, "u_time");
     const uMouse = gl.getUniformLocation(program, "u_mouse");
     const uScroll = gl.getUniformLocation(program, "u_scroll");
+    const uIntro = gl.getUniformLocation(program, "u_intro");
 
     let width = 1;
     let height = 1;
@@ -256,6 +258,10 @@ export default function WebGLScene() {
       gl.uniform1f(uTime, (now - start) / 1000);
       gl.uniform2f(uMouse, mouseX, mouseY);
       gl.uniform1f(uScroll, scroll);
+      const introT = reduce
+        ? 1
+        : Math.min(1, Math.max(0, (now - start) / 2200));
+      gl.uniform1f(uIntro, 1 - Math.pow(1 - introT, 4));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
 
